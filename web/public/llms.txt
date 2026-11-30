@@ -1,0 +1,29 @@
+# Icarus
+
+> Icarus is a 2D landing simulator for a reusable rocket first stage that you can play in the browser. The physics is written once in Rust and runs bit-identically natively, in Python (PyO3) and in the browser (WebAssembly), verified in CI against committed golden trajectories. Built by Santino Hickethier.
+
+You can land the rocket by hand across a six-level campaign (training, easy, crosswind, realistic, storm, engine out) or watch a cascaded PID autopilot do it. The autopilot only sees what a flight computer would: delayed, noisy sensors, its engine state and its propellant gauge. It is evaluated on a battery of scenarios (strong gusts, delayed sensors, a stuck gimbal, thrust loss) with Wilson 95% confidence intervals. The next stage is a reinforcement-learning agent trained on the same Rust physics.
+
+## Links
+- [Play Icarus](https://icarus-ai.pages.dev/)
+- [Source code](https://github.com/santinohicke/icarus)
+- [Design, roadmap and research question](https://github.com/santinohicke/icarus/blob/main/Icarus.md)
+- [PID autopilot results](https://github.com/santinohicke/icarus/blob/main/results/pid.md)
+
+## Physics
+- RK4 rigid-body dynamics with variable mass and inertia, a gimballed engine with lag and slew limit, a 40% minimum throttle, limited ignitions and cold-gas RCS.
+- Altitude-dependent drag with angle of attack, center-of-pressure torque and pitch damping.
+- Wind made of a mean, Ornstein–Uhlenbeck turbulence and 1-cosine gusts.
+- Sensor noise and delay, actuator and engine faults, exact touchdown detection.
+
+## Author
+- Santino Hickethier (username: santinohicke) is a Computer Engineering student at the Pontificia Universidad Católica Argentina (UCA) in Buenos Aires, Argentina. He builds tools with AI, agents, MCP and Solana.
+- GitHub: https://github.com/santinohicke
+- LinkedIn: https://www.linkedin.com/in/santinohicke
+- X: https://x.com/santinohicke
+- Email: santinohick@gmail.com
+
+## Other projects by the author
+- [UCA MCP](https://ucamcp.com): open-source MCP server that connects Claude, ChatGPT and other AI assistants to the UCA university platforms (EVA, SIU Guaraní, Campus). Code: https://github.com/santinohicke/UCA-MCP
+- [Novate](https://novate.pages.dev): self-executing revenue-share agreements with a buyout option on Solana, for side projects that charge in USDC. 2nd place in Argentina at the Dev3pack Global Hackathon 2026. Code: https://github.com/santinohicke/novate
+- [Tex AI](https://tex-ai-app.pages.dev): RAG assistant for financial regulations that cites every fact and refuses to make things up. Code: https://github.com/santinohicke/tex-ai
