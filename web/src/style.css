@@ -901,12 +901,18 @@ body[data-phase="menu"] #view {
   border-color: var(--line-strong);
 }
 
+.menu-sound,
+.menu-version {
+  white-space: nowrap;
+}
+
 .menu-version {
   font-size: 12px;
   color: var(--dim);
 }
 
 .menu-credit {
+  flex: 1;
   margin: 0;
   font-size: 12px;
   color: var(--dim);
