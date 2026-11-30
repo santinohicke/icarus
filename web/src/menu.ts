@@ -34,6 +34,13 @@ function svg<K extends keyof SVGElementTagNameMap>(
   return e;
 }
 
+const AUTHOR = {
+  email: "santinohick@gmail.com",
+  github: "https://github.com/santinohicke",
+  linkedin: "https://www.linkedin.com/in/santinohicke",
+  x: "https://x.com/santinohicke",
+};
+
 function html<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
   e.className = className;
@@ -297,7 +304,27 @@ export class MainMenu<Id extends string = string> {
     this.soundItem.type = "button";
     this.soundItem.addEventListener("click", () => this.setSoundLabel(this.onToggleSound()));
     this.setSoundLabel(soundOn);
-    footer.append(this.soundItem, html("span", "menu-version", version));
+    const credit = html("p", "menu-credit");
+    const author = html("a", "menu-credit-name", "Santino Hickethier");
+    author.href = AUTHOR.github;
+    author.rel = "author noopener noreferrer";
+    author.target = "_blank";
+    credit.append("by ", author);
+    for (const [label, href] of <[string, string][]>[
+      ["GitHub", AUTHOR.github],
+      ["LinkedIn", AUTHOR.linkedin],
+      ["X", AUTHOR.x],
+      [AUTHOR.email, `mailto:${AUTHOR.email}`],
+    ]) {
+      const link = html("a", "menu-credit-link", label);
+      link.href = href;
+      if (!href.startsWith("mailto:")) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
+      credit.append(" · ", link);
+    }
+    footer.append(this.soundItem, credit, html("span", "menu-version", version));
 
     root.replaceChildren(scene, html("div", "menu-shade"), panel, footer);
   }
