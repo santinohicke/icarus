@@ -36,6 +36,7 @@ function svg<K extends keyof SVGElementTagNameMap>(
 
 const AUTHOR = {
   email: "santinohick@gmail.com",
+  site: "https://santinohicke.pages.dev/",
   github: "https://github.com/santinohicke",
   linkedin: "https://www.linkedin.com/in/santinohicke",
   x: "https://x.com/santinohicke",
@@ -306,7 +307,7 @@ export class MainMenu<Id extends string = string> {
     this.setSoundLabel(soundOn);
     const credit = html("p", "menu-credit");
     const author = html("a", "menu-credit-name", "Santino Hickethier");
-    author.href = AUTHOR.github;
+    author.href = AUTHOR.site;
     author.rel = "author noopener noreferrer";
     author.target = "_blank";
     credit.append("by ", author);
