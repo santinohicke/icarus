@@ -25,9 +25,14 @@
   </head>
   <body>
     <noscript>
-      <h1>Icarus — reusable rocket landing simulator</h1>
-      <p>Land a reusable rocket first stage by hand, or watch a PID autopilot do it. Deterministic Rust physics that runs bit-identically natively, in Python and in WebAssembly. Icarus needs JavaScript to run.</p>
-      <p>By <a href="https://santinohicke.com/" rel="author">Santino Hickethier</a> · <a href="https://github.com/santinohicke/icarus">Source code</a></p>
+      <h1>Icarus — reusable rocket landing simulator by Santino Hickethier</h1>
+      <p>Icarus is a browser game and research simulator for landing a reusable rocket first stage, built by <a href="https://santinohicke.com/" rel="author">Santino Hickethier</a>, a Computer Engineering student at UCA in Buenos Aires. You fly it by hand or watch a classical PID autopilot land it. Icarus needs JavaScript to run.</p>
+      <h2>How it works</h2>
+      <p>The physics and controllers are written once in Rust (<code>icarus-core</code>) and compiled to Python with PyO3 for reinforcement-learning training and to WebAssembly (about 125 KB) for the browser. Both builds are bit-identical on x86_64, arm64 and wasm32: a version-pinned <code>libm</code>, a fixed 60 Hz step and the <code>xoshiro256++</code> RNG, checked in CI against golden trajectories.</p>
+      <p>The model includes an RK4 integrator with variable mass and inertia, an engine gimbal of ±7°, a 40% minimum throttle, cold-gas RCS, altitude-dependent drag and wind with turbulence and gusts, across 6 levels: training, easy, crosswind, realistic, storm and engine_out.</p>
+      <h2>Results</h2>
+      <p>Over 500 episodes per level, the PID autopilot lands 100% on training and easy, 93.6% in crosswind, 97.0% on realistic, 75.0% in storm and 73.6% with an engine out. A PPO agent trained on the vectorized Rust environment is the next step.</p>
+      <p><a href="https://santinohicke.com/en/projects/icarus/">Project write-up</a> · <a href="https://github.com/santinohicke/icarus">Source code on GitHub</a></p>
     </noscript>
     <canvas id="view" role="img" aria-label="Rocket landing simulation"></canvas>
 

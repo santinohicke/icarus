@@ -17,7 +17,8 @@ You can land the rocket by hand across a six-level campaign (training, easy, cro
 - Sensor noise and delay, actuator and engine faults, exact touchdown detection.
 
 ## Author
-- Santino Hickethier (username: santinohicke) is a Computer Engineering student at the Pontificia Universidad Católica Argentina (UCA) in Buenos Aires, Argentina. He builds tools with AI, agents, MCP and Solana.
+- Santino Hickethier (username: santinohicke) is a Computer Engineering student at the Pontificia Universidad Católica Argentina (UCA) in Buenos Aires, Argentina. He builds end-to-end systems: hardware, networking, software and AI.
+- Portfolio (canonical profile): https://santinohicke.com/
 - GitHub: https://github.com/santinohicke
 - LinkedIn: https://www.linkedin.com/in/santinohicke
 - X: https://x.com/santinohicke
