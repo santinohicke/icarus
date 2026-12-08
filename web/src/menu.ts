@@ -36,7 +36,7 @@ function svg<K extends keyof SVGElementTagNameMap>(
 
 const AUTHOR = {
   email: "santinohick@gmail.com",
-  site: "https://santinohicke.pages.dev/",
+  site: "https://santinohicke.com/",
   github: "https://github.com/santinohicke",
   linkedin: "https://www.linkedin.com/in/santinohicke",
   x: "https://x.com/santinohicke",
